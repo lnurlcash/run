@@ -1,0 +1,23 @@
+# Rust deps, the Dockerfile base images and the pinned actions - so fixed
+# advisories (cargo audit) and base-image CVEs don't sit unnoticed
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      rust:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: npm
+    directory: /e2e
+    schedule:
+      interval: monthly
